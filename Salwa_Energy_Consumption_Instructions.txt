@@ -1,0 +1,123 @@
+ENERGY CONSUMPTION DATA ANALYSIS PROJECT
+Installation and User Instructions
+
+1. Python Version
+This program was developed and tested using Python 3.11.5.
+
+2. Required Files
+Place the following files in the same folder:
+- Salwa_Energy_Consumption_Assessment.py
+- energy_consumption_data.csv
+
+The program expects the dataset to be named exactly:
+energy_consumption_data.csv
+
+3. Required Python Packages
+The program uses:
+- pandas
+- matplotlib
+
+Install the required packages from a terminal or command prompt using:
+
+py -3.11 -m pip install pandas matplotlib
+
+If the packages are already installed, this command will confirm that they are available.
+
+4. Starting the Program
+Open a terminal or command prompt in the folder containing the Python script and CSV file.
+
+Run:
+
+py -3.11 Salwa_Energy_Consumption_Assessment.py
+
+The program will display a text-based menu.
+
+5. Menu Options
+1. Load Data
+   Loads energy_consumption_data.csv into the program.
+   If the file cannot be found or read correctly, an error message is displayed.
+
+2. Clean Data
+   Checks and prepares the dataset before analysis.
+
+   The cleaning process checks for:
+   - missing values
+   - exact duplicate rows
+   - invalid timestamps
+   - invalid non-numeric energy values
+   - negative energy values
+   - invalid non-numeric cost values
+   - negative cost values
+   - leading or trailing spaces in location names
+   - blank location values
+
+   Exact duplicate rows are removed automatically.
+   Leading and trailing spaces in location names are also removed automatically.
+
+   For other detected data-quality problems, the program asks whether the affected rows should be removed.
+   Enter:
+   - yes to remove the affected rows
+   - no to leave the values unchanged
+
+   If any problem is left unresolved, the dataset is not marked as successfully cleaned and the summary and visualisation options remain unavailable.
+
+3. View Data Summary
+   Displays:
+   - number of records
+   - number of unique locations
+   - total energy consumption
+   - average energy consumption
+   - minimum and maximum energy consumption
+   - total cost
+   - average cost
+   - minimum and maximum cost
+   - earliest timestamp
+   - latest timestamp
+
+   Energy and cost values are displayed to two decimal places.
+
+4. Visualise Data
+   Displays two charts:
+   - a scatter plot showing Energy Consumption against Cost
+   - a line chart showing Energy Consumption over time
+
+   The time-based chart sorts records by Timestamp before plotting so that the dates appear in chronological order.
+
+0. Exit
+   Closes the program.
+
+6. Recommended Order of Use
+For normal use, select the options in this order:
+
+1 -> Load Data
+2 -> Clean Data
+3 -> View Data Summary
+4 -> Visualise Data
+0 -> Exit
+
+7. Error Handling
+The program includes checks to prevent common errors.
+
+Examples include:
+- attempting to clean data before loading it
+- attempting to view the summary before cleaning is complete
+- attempting to create visualisations before cleaning is complete
+- a missing CSV file
+- an empty or unreadable CSV file
+- unexpected dataset columns or data types
+- invalid menu selections
+
+If an error occurs, read the message shown in the terminal and check that the required files, column names and data types are correct.
+
+8. Expected Dataset Structure
+The CSV file should contain these columns:
+
+- Timestamp
+- Location
+- Energy Consumption (kWh)
+- Cost (USD)
+
+Changing or removing these column names may prevent the program from completing the cleaning, summary or visualisation processes correctly.
+
+9. Closing the Program
+Select option 0 from the menu to exit the application safely.
